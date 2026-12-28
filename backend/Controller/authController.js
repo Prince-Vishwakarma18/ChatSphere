@@ -35,6 +35,7 @@ export const signup = async (req, res) => {
 
     return res.status(201).json({
       message: 'User registered successfully',
+      success: true,
       user: {
         id: newUser._id,
         fullName: newUser.fullName,
@@ -67,6 +68,7 @@ export const login = async (req, res) => {
     generateToken(user, res);
     return res.status(200).json({
       message: 'Login successful',
+      success:true,
       user: {
         id: user._id,
         fullName: user.fullName,
