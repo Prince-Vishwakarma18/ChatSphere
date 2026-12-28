@@ -76,7 +76,7 @@ export const getMessages = async (req, res) => {
       });
     }
 
-    const messages = await Message.findOne({
+    const messages = await Message.find({
       conversationId: conversation._id,
     })
       .sort({ createdAt: 1 })
