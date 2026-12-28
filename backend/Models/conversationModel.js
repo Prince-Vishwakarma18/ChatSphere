@@ -14,4 +14,5 @@ const conversationSchema = new mongoose.Schema({
   }
 },{timestamps: true});
 
+conversationSchema.index({participants:1})
 export default mongoose.model("Conversation", conversationSchema);
