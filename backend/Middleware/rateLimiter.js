@@ -13,7 +13,7 @@ export const loginLimiter = rateLimit({
 
 export const signupLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 5,
+  limit: 15,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: {
