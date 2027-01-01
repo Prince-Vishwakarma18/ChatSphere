@@ -3,6 +3,8 @@ import User from '../Models/userModel.js';
 import generateToken from '../Utils/generateToken.js';
 import { uploadImage } from '../Utils/uploadImage.js';
 
+const defaultProfilePic = 'https://res.cloudinary.com/dicuixtlb/image/upload/v1798807026/user_1_xs69rh.png';
+
 export const signup = async (req, res) => {
   const { fullName, username, password, confirmPassword, gender } = req.body;
   try {
@@ -18,7 +20,7 @@ export const signup = async (req, res) => {
     }
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    let profilePic ="";
+    let profilePic = defaultProfilePic;
 
     if (req.file) {
       const uploadResult = await uploadImage(req.file.buffer, 'profile_pictures');
@@ -32,7 +34,7 @@ export const signup = async (req, res) => {
       gender,
       profilePic,
     });
-
+    generateToken(newUser, res);
     return res.status(201).json({
       message: 'User registered successfully',
       success: true,
