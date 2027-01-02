@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, LogOut, ChevronDown, UserRound } from 'lucide-react';
+import { LogOut, ChevronDown, UserRound } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import SearchBar from './SearchBar';
 import toast from 'react-hot-toast';
@@ -28,9 +28,13 @@ function Navbar({ setSearchInp }) {
   return (
     <nav className="h-20 bg-[#0d0f1b] border-b border-gray-800 px-2 flex items-center justify-between">
       {/* Logo */}
-      <div className="flex items-center gap-3">
-        <div className="bg-violet-600 p-2 rounded-xl">
-          <MessageCircle size={28} className="text-white" />
+      <div className="flex items-center gap-1">
+        <div className=" ">
+          <img
+            className="h-10 w-10 sm:h-15 sm:w-15 rounded-full"
+            src="/favicon.png"
+            alt="Logo"
+          />
         </div>
 
         <h1 className="text-lg sm:text-2xl font-bold text-white">
