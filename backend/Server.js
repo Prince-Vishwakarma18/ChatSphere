@@ -4,10 +4,12 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import { connectDB } from "./Config/Connectdb.js";
 import authRoutes from "./Routes/authRoute.js";
+import userRoutes from "./Routes/userRoute.js";
+import messageRoutes from "./Routes/messageRoute.js";
+import { app, server } from "./Socket/socketIO.js";
 
 dotenv.config();
 const PORT = process.env.PORT || 3000;
-const app = express();
 
 app.use(cookieParser());
 app.use(express.json());
@@ -19,8 +21,14 @@ app.use(cors(
 ));
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/user", userRoutes);
+app.use("/api/v1/message", messageRoutes);
 
-app.listen(PORT, () => {
-  connectDB();
-  console.log(`Server is running on port ${PORT}`);
-})
+const startServer = async () => {
+  await connectDB();
+  server.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  })
+}
+
+startServer();
