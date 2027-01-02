@@ -4,8 +4,8 @@ import toast from 'react-hot-toast';
 import { socket } from '../services/socket';
 import playNotification from '../utils/PlayNotification';
 import { useDispatch, useSelector } from 'react-redux';
-import API from '../services/api';
 import { addMessage } from '../store/slice/chatSlice';
+import API from '../services/Api';
 
 function MessageInput() {
   const dispatch = useDispatch();
